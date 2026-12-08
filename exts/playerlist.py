@@ -230,14 +230,12 @@ class Playerlist(utils.Extension):
         self.previous_now = now
 
         self.bot.dispatch(
-            pl_events.PlayerlistParseFinish(
-                (
-                    pl_utils.RealmPlayersContainer(player_sessions=player_objs),
-                    pl_utils.RealmPlayersContainer(
-                        player_sessions=joined_player_objs, fields=("joined_at",)
-                    ),
-                )
-            )
+            pl_events.PlayerlistParseFinish((
+                pl_utils.RealmPlayersContainer(player_sessions=player_objs),
+                pl_utils.RealmPlayersContainer(
+                    player_sessions=joined_player_objs, fields=("joined_at",)
+                ),
+            ))
         )
 
     async def handle_missing_warning(self) -> None:
@@ -626,14 +624,12 @@ class Playerlist(utils.Extension):
         )
         for entry in online_list:
             container.append(ipy.TextDisplayComponent(entry))
-        container.extend(
-            (
-                ipy.SeparatorComponent(divider=True),
-                ipy.TextDisplayComponent(
-                    f"-# As of <t:{int(self.previous_now.timestamp())}:t>"
-                ),
-            )
-        )
+        container.extend((
+            ipy.SeparatorComponent(divider=True),
+            ipy.TextDisplayComponent(
+                f"-# As of <t:{int(self.previous_now.timestamp())}:t>"
+            ),
+        ))
 
         await ctx.send(
             components=container, allowed_mentions=ipy.AllowedMentions.none()
